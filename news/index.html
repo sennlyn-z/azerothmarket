@@ -58,7 +58,7 @@ a{color:inherit;text-decoration:none}
 <footer class="w foot">AzerothMarket — dated news, game updates, guides, and game economy information.</footer>
 <script>
 const buttons=[...document.querySelectorAll('.filter')],items=[...document.querySelectorAll('.article')],load=document.getElementById('loadMore'),empty=document.getElementById('empty');let shown=3,filter='all';
-function render(){const visible=items.filter(x=>filter==='all'||(filter==='wow'?x.dataset.category.split(/\\s+/).includes('wow'):x.dataset.category.split(/\\s+/).includes(filter)));items.forEach(x=>x.style.display='none');visible.slice(0,shown).forEach(x=>x.style.display='grid');load.style.display=shown<visible.length?'inline-block':'none';empty.style.display=visible.length?'none':'block'}
+function render(){const visible=items.filter(x=>filter==='all'||x.dataset.category.includes(filter));items.forEach(x=>x.style.display='none');visible.slice(0,shown).forEach(x=>x.style.display='grid');load.style.display=shown<visible.length?'inline-block':'none';empty.style.display=visible.length?'none':'block'}
 buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;shown=3;render()}));load.addEventListener('click',()=>{shown+=6;render()});render();
 </script>
 <script>var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();(function(){var s1=document.createElement('script'),s0=document.getElementsByTagName('script')[0];s1.async=true;s1.src='https://embed.tawk.to/6aaa49c634861b344aabbaa0/1k2kj0c22';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0)})();</script>
